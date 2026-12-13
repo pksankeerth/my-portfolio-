@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { motion, useScroll, useSpring, useTransform } from "framer-motion";
+import TactileButton from "./TactileButton";
 import "./Projects.css";
 
 const PROJECTS = [
@@ -83,15 +84,16 @@ function ProjectCardContent({ project }) {
           ))}
         </div>
 
-        <a
-          href={project.link}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="project-view-btn"
-        >
-          <span>View Project</span>
-          <span aria-hidden="true">↗</span>
-        </a>
+        <div className="project-card-footer">
+          <TactileButton
+            href={project.link}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="uiverse-pill-btn--card"
+          >
+            View Project ↗
+          </TactileButton>
+        </div>
       </div>
     </>
   );
@@ -164,7 +166,6 @@ function SplitCardItem({ project, index, total, smoothProgress }) {
             <div className="cover-top-bar">
               <span>04 // SELECTED WORKS</span>
               <span>PORTFOLIO ARCHIVE</span>
-              <span>SCROLL TO SPLIT ↓</span>
             </div>
 
             <div className="cover-centerpiece">
@@ -172,11 +173,6 @@ function SplitCardItem({ project, index, total, smoothProgress }) {
               <div className="cover-subtitle-strip">
                 RETOUR SOLUTIONS · IRIS · SHRESTHA SREEKAMALA · JANSYNC-AUSADH
               </div>
-            </div>
-
-            <div className="cover-bottom-bar">
-              <span>FULL-STACK · AI · WEB</span>
-              <span>04 CASE STUDIES</span>
             </div>
           </div>
 
@@ -223,10 +219,6 @@ function DesktopScrollSplit() {
             </div>
 
             <div className="projects-progress-meta">
-              <div className="projects-scroll-cue">
-                <span className="projects-cue-dot" />
-                <span>SCROLL TO SPLIT</span>
-              </div>
               <div className="projects-progress-track">
                 <motion.div
                   className="projects-progress-fill"

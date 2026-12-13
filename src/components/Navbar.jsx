@@ -1,3 +1,5 @@
+import TactileButton from "./TactileButton";
+
 function Navbar() {
   return (
     <header className="navbar">
@@ -15,9 +17,9 @@ function Navbar() {
           <a href="#projects">Projects</a>
           <a href="#contact">Contact</a>
 
-          <a href="#contact" className="nav-talk">
+          <TactileButton href="#contact" className="uiverse-pill-btn--nav">
             Let's Talk
-          </a>
+          </TactileButton>
         </nav>
 
       </div>

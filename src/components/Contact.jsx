@@ -1,3 +1,5 @@
+import TactileButton from "./TactileButton";
+
 function Contact() {
     return (
         <>
@@ -21,12 +23,12 @@ function Contact() {
                         Let's talk.
                     </p>
 
-                    <a
+                    <TactileButton
                         href="mailto:your-email@example.com"
-                        className="btn btn-primary"
+                        className="uiverse-pill-btn--contact"
                     >
                         Get In Touch ↗
-                    </a>
+                    </TactileButton>
 
                 </div>
 

@@ -1,0 +1,164 @@
+/* From Uiverse.io by FColombati - https://uiverse.io/FColombati/spotty-snake-82 */
+/* MIT License, Copyright (c) FColombati (Francesco Colombati) */
+
+.uiverse-pill-btn {
+  all: unset;
+  display: inline-block;
+  cursor: pointer;
+  text-decoration: none;
+  -webkit-tap-highlight-color: rgba(0, 0, 0, 0);
+  position: relative;
+  border-radius: 100em;
+  background-color: rgba(0, 0, 0, 0.75);
+  box-shadow:
+    -0.15em -0.15em 0.15em -0.075em rgba(5, 5, 5, 0.25),
+    0.0375em 0.0375em 0.0675em 0 rgba(5, 5, 5, 0.1);
+}
+
+.uiverse-pill-btn:focus-visible {
+  outline: 2px solid var(--sage, #a7c6b1);
+  outline-offset: 4px;
+}
+
+.uiverse-pill-btn::after {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  width: calc(100% + 0.3em);
+  height: calc(100% + 0.3em);
+  top: -0.15em;
+  left: -0.15em;
+  border-radius: inherit;
+  background: linear-gradient(
+    -135deg,
+    rgba(5, 5, 5, 0.5),
+    transparent 20%,
+    transparent 100%
+  );
+  filter: blur(0.0125em);
+  opacity: 0.25;
+  mix-blend-mode: multiply;
+}
+
+.uiverse-pill-btn .uiverse-pill-outer {
+  position: relative;
+  z-index: 1;
+  border-radius: inherit;
+  transition: box-shadow 300ms ease;
+  will-change: box-shadow;
+  box-shadow:
+    0 0.05em 0.05em -0.01em rgba(5, 5, 5, 1),
+    0 0.01em 0.01em -0.01em rgba(5, 5, 5, 0.5),
+    0.15em 0.3em 0.1em -0.01em rgba(5, 5, 5, 0.25);
+}
+
+.uiverse-pill-btn:hover .uiverse-pill-outer {
+  box-shadow:
+    0 0 0 0 rgba(5, 5, 5, 1),
+    0 0 0 0 rgba(5, 5, 5, 0.5),
+    0 0 0 0 rgba(5, 5, 5, 0.25);
+}
+
+.uiverse-pill-inner {
+  --inset: 0.035em;
+  position: relative;
+  z-index: 1;
+  border-radius: inherit;
+  padding: 0.85em 1.4em;
+  background-image: linear-gradient(
+    135deg,
+    rgba(72, 162, 255, 1),
+    rgba(32, 108, 224, 1)
+  );
+  transition:
+    box-shadow 300ms ease,
+    clip-path 250ms ease,
+    background-image 250ms ease,
+    transform 250ms ease;
+  will-change: box-shadow, clip-path, background-image, transform;
+  overflow: clip;
+  clip-path: inset(0 0 0 0 round 100em);
+  box-shadow:
+    0 0 0 0 inset rgba(5, 5, 5, 0.1),
+    -0.05em -0.05em 0.05em 0 inset rgba(5, 5, 5, 0.25),
+    0 0 0 0 inset rgba(5, 5, 5, 0.1),
+    0 0 0.05em 0.2em inset rgba(255, 255, 255, 0.25),
+    0.025em 0.05em 0.1em 0 inset rgba(255, 255, 255, 1),
+    0.12em 0.12em 0.12em inset rgba(255, 255, 255, 0.25),
+    -0.075em -0.25em 0.25em 0.1em inset rgba(5, 5, 5, 0.25);
+}
+
+.uiverse-pill-btn:hover .uiverse-pill-inner {
+  background-image: linear-gradient(
+    135deg,
+    rgba(88, 174, 255, 1),
+    rgba(38, 118, 238, 1)
+  );
+  clip-path: inset(
+    clamp(1px, 0.0625em, 2px) clamp(1px, 0.0625em, 2px)
+      clamp(1px, 0.0625em, 2px) clamp(1px, 0.0625em, 2px) round 100em
+  );
+  box-shadow:
+    0.1em 0.15em 0.05em 0 inset rgba(5, 5, 5, 0.75),
+    -0.025em -0.03em 0.05em 0.025em inset rgba(5, 5, 5, 0.5),
+    0.25em 0.25em 0.2em 0 inset rgba(5, 5, 5, 0.5),
+    0 0 0.05em 0.5em inset rgba(255, 255, 255, 0.15),
+    0 0 0 0 inset rgba(255, 5, 5, 1),
+    0.12em 0.12em 0.12em inset rgba(255, 255, 255, 0.25),
+    -0.075em -0.12em 0.2em 0.1em inset rgba(5, 5, 5, 0.25);
+}
+
+.uiverse-pill-btn .uiverse-pill-inner span {
+  position: relative;
+  z-index: 4;
+  font-family: "Inter", sans-serif;
+  letter-spacing: -0.05em;
+  font-weight: 500;
+  color: #ffffff;
+  background-image: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 1),
+    rgba(225, 240, 255, 0.95)
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  transition: transform 250ms ease;
+  display: block;
+  text-align: center;
+  will-change: transform;
+  text-shadow: rgba(0, 0, 0, 0.1) 0 0 0.1em;
+  user-select: none;
+}
+
+.uiverse-pill-btn:hover .uiverse-pill-inner span {
+  transform: scale(0.975);
+}
+
+.uiverse-pill-btn:active .uiverse-pill-inner {
+  transform: scale(0.975);
+}
+
+/* Placement sizing & navbar specificity safeguards */
+.nav-links a.uiverse-pill-btn,
+.uiverse-pill-btn.uiverse-pill-btn--nav {
+  font-size: 0.85rem;
+  transition: none;
+}
+
+.nav-links a.uiverse-pill-btn:hover {
+  transform: none;
+}
+
+@media (max-width: 700px) {
+  .nav-links a.uiverse-pill-btn {
+    display: inline-block;
+  }
+}
+
+.uiverse-pill-btn.uiverse-pill-btn--card {
+  font-size: 0.82rem;
+}
+
+.uiverse-pill-btn.uiverse-pill-btn--contact {
+  font-size: 0.95rem;
+}
