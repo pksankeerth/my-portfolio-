@@ -1,0 +1,582 @@
+/* =========================================================
+   PROJECTS SECTION — SCROLL SPLIT CARD ARCHITECTURE
+========================================================= */
+
+section.projects-section {
+  position: relative;
+  max-width: none;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  background:
+    linear-gradient(
+      rgba(255, 255, 255, 0.018) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.018) 1px,
+      transparent 1px
+    ),
+    #000;
+  background-size: 50px 50px;
+}
+
+/* =========================================================
+   DESKTOP STICKY SCROLL STAGE
+========================================================= */
+
+.projects-scroll-wrapper {
+  position: relative;
+  height: 280vh;
+  width: 100%;
+}
+
+.projects-sticky-stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 94px 5% 34px;
+  overflow: hidden;
+}
+
+.projects-stage-inner {
+  width: 100%;
+  max-width: 1300px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Stage Header */
+
+.projects-stage-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 24px;
+  margin-bottom: 22px;
+}
+
+.projects-stage-header .section-label {
+  margin-bottom: 8px;
+}
+
+.projects-stage-title {
+  margin: 0;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: clamp(32px, 3.6vw, 50px);
+  line-height: 0.96;
+  letter-spacing: -0.05em;
+  font-weight: 600;
+  color: var(--white);
+}
+
+.projects-stage-title span {
+  color: var(--blue);
+}
+
+.projects-progress-meta {
+  width: 220px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+}
+
+.projects-scroll-cue {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: monospace;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  color: var(--muted);
+  text-transform: uppercase;
+}
+
+.projects-cue-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--sage);
+  box-shadow: 0 0 10px rgba(167, 198, 177, 0.75);
+}
+
+.projects-progress-track {
+  width: 100%;
+  height: 2px;
+  background: rgba(167, 198, 177, 0.16);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.projects-progress-fill {
+  width: 100%;
+  height: 100%;
+  transform-origin: left center;
+  background: linear-gradient(90deg, var(--blue), var(--sage));
+}
+
+/* =========================================================
+   4-COLUMN SPLIT ROW
+========================================================= */
+
+.split-cards-row {
+  display: flex;
+  align-items: stretch;
+  width: 100%;
+  perspective: 1600px;
+}
+
+.split-card-slot {
+  flex: 1 1 0%;
+  min-width: 0;
+  height: clamp(435px, 64vh, 535px);
+  position: relative;
+}
+
+.split-card-flipper {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  transform-style: preserve-3d;
+}
+
+.split-card-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  overflow: hidden;
+}
+
+/* =========================================================
+   FRONT COVER FACE — UNIFIED "PROJECTS" SLICED BANNER
+========================================================= */
+
+.split-card-front {
+  transform: rotateY(0deg);
+  background: #04070b;
+  pointer-events: none;
+}
+
+.split-card-front::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 1px solid rgba(167, 198, 177, 0.16);
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 4;
+}
+
+.split-card-slot:not(:last-child) .split-card-front {
+  box-shadow: inset -1px 0 0 rgba(95, 150, 198, 0.14);
+}
+
+.cover-slice-canvas {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 400%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 32px 48px;
+  background:
+    radial-gradient(
+      ellipse 55% 65% at 22% 28%,
+      rgba(95, 150, 198, 0.24),
+      transparent 70%
+    ),
+    radial-gradient(
+      ellipse 50% 60% at 78% 72%,
+      rgba(167, 198, 177, 0.18),
+      transparent 70%
+    ),
+    linear-gradient(
+      rgba(95, 150, 198, 0.045) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      90deg,
+      rgba(95, 150, 198, 0.045) 1px,
+      transparent 1px
+    ),
+    #04070b;
+  background-size:
+    100% 100%,
+    100% 100%,
+    44px 44px,
+    44px 44px,
+    100% 100%;
+  pointer-events: none;
+  user-select: none;
+}
+
+.cover-horizon-line {
+  position: absolute;
+  left: 6%;
+  right: 6%;
+  top: 50%;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(95, 150, 198, 0.32) 25%,
+    rgba(167, 198, 177, 0.35) 75%,
+    transparent
+  );
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.cover-top-bar {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: monospace;
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  color: #8f9ba6;
+  text-transform: uppercase;
+}
+
+.cover-top-bar span:nth-child(2) {
+  color: var(--sage);
+}
+
+.cover-centerpiece {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.cover-hero-word {
+  font-family: "Space Grotesk", sans-serif;
+  font-size: clamp(72px, 11vw, 154px);
+  font-weight: 700;
+  line-height: 0.88;
+  letter-spacing: -0.045em;
+  text-transform: uppercase;
+  background: linear-gradient(
+    180deg,
+    #f5f7f8 22%,
+    #66aee5 76%,
+    #a7c6b1 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 12px 42px rgba(95, 150, 198, 0.18));
+}
+
+.cover-subtitle-strip {
+  font-family: monospace;
+  font-size: 11px;
+  letter-spacing: 0.24em;
+  color: #9ba7b2;
+  text-transform: uppercase;
+}
+
+.cover-bottom-bar {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: monospace;
+  font-size: 10.5px;
+  letter-spacing: 0.16em;
+  color: #6b7680;
+  text-transform: uppercase;
+}
+
+.cover-panel-badge {
+  position: absolute;
+  left: 18px;
+  bottom: 18px;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(95, 150, 198, 0.22);
+  background: rgba(4, 7, 11, 0.72);
+  font-family: monospace;
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  color: var(--blue);
+}
+
+/* =========================================================
+   BACK FACE — PROJECT DETAILS CARD
+========================================================= */
+
+.split-card-back {
+  transform: rotateY(180deg);
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(
+    155deg,
+    rgba(16, 24, 33, 0.94),
+    rgba(3, 5, 8, 0.98)
+  );
+  border: 1px solid rgba(95, 150, 198, 0.24);
+  box-shadow:
+    0 24px 60px rgba(0, 0, 0, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  transition:
+    border-color 0.35s ease,
+    box-shadow 0.35s ease;
+}
+
+.split-card-slot:hover .split-card-back {
+  border-color: rgba(167, 198, 177, 0.52);
+  box-shadow:
+    0 28px 70px rgba(0, 0, 0, 0.72),
+    0 0 36px rgba(95, 150, 198, 0.14);
+}
+
+/* Shared Card Content (Desktop Back + Mobile Stack) */
+
+.project-card-media {
+  position: relative;
+  width: 100%;
+  height: clamp(148px, 21vh, 190px);
+  overflow: hidden;
+  background: #070b0f;
+  flex-shrink: 0;
+}
+
+.project-card-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  opacity: 0.88;
+  transition:
+    transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1),
+    opacity 0.4s ease;
+}
+
+.split-card-slot:hover .project-card-media img,
+.projects-mobile-card:hover .project-card-media img {
+  transform: scale(1.06);
+  opacity: 1;
+}
+
+.project-card-media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    transparent 32%,
+    rgba(5, 8, 12, 0.95)
+  );
+  pointer-events: none;
+}
+
+.project-media-index {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: 2;
+  padding: 4px 9px;
+  border-radius: 999px;
+  border: 1px solid rgba(167, 198, 177, 0.28);
+  background: rgba(2, 4, 7, 0.78);
+  backdrop-filter: blur(8px);
+  font-family: monospace;
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  color: var(--sage);
+}
+
+.project-card-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 16px 20px 20px;
+  min-height: 0;
+}
+
+.project-card-meta {
+  font-family: monospace;
+  font-size: 10.5px;
+  letter-spacing: 0.14em;
+  color: var(--blue);
+  text-transform: uppercase;
+  margin-bottom: 7px;
+}
+
+.project-card-title {
+  margin: 0 0 8px;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: clamp(19px, 1.7vw, 23px);
+  line-height: 1.12;
+  letter-spacing: -0.03em;
+  font-weight: 600;
+  color: var(--white);
+  transition: color 0.25s ease;
+}
+
+.split-card-slot:hover .project-card-title,
+.projects-mobile-card:hover .project-card-title {
+  color: var(--blue);
+}
+
+.project-card-desc {
+  margin: 0 0 14px;
+  color: #959fa7;
+  font-size: 13.5px;
+  line-height: 1.52;
+}
+
+.project-card-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 16px;
+}
+
+.project-card-tags span {
+  padding: 4px 9px;
+  border: 1px solid rgba(167, 198, 177, 0.18);
+  border-radius: 999px;
+  background: rgba(95, 150, 198, 0.06);
+  color: #bbc6cf;
+  font-family: monospace;
+  font-size: 10px;
+  letter-spacing: 0.05em;
+}
+
+.project-view-btn {
+  margin-top: auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 11px 14px;
+  border-radius: 11px;
+  border: 1px solid rgba(95, 150, 198, 0.38);
+  background: rgba(95, 150, 198, 0.08);
+  color: var(--white);
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  transition:
+    background 0.25s ease,
+    border-color 0.25s ease,
+    color 0.25s ease,
+    transform 0.25s ease;
+}
+
+.project-view-btn:hover {
+  background: var(--blue);
+  border-color: var(--blue);
+  color: var(--black);
+  transform: translateY(-2px);
+}
+
+.project-view-btn:focus-visible {
+  outline: 2px solid var(--sage);
+  outline-offset: 3px;
+}
+
+/* =========================================================
+   MOBILE / TABLET VERTICAL FALLBACK STACK
+========================================================= */
+
+.projects-mobile-wrapper {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 96px 5% 110px;
+}
+
+.projects-mobile-header {
+  margin-bottom: 40px;
+}
+
+.projects-mobile-header h2 {
+  margin: 0;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: clamp(44px, 10vw, 64px);
+  line-height: 0.94;
+  letter-spacing: -0.05em;
+  font-weight: 600;
+  color: var(--white);
+}
+
+.projects-mobile-header h2 span {
+  color: var(--blue);
+}
+
+.projects-mobile-header p {
+  margin-top: 16px;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.65;
+  max-width: 520px;
+}
+
+.projects-mobile-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.projects-mobile-card {
+  border-radius: 22px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(
+    155deg,
+    rgba(16, 24, 33, 0.94),
+    rgba(3, 5, 8, 0.98)
+  );
+  border: 1px solid rgba(95, 150, 198, 0.24);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+}
+
+.projects-mobile-card .project-card-media {
+  height: 220px;
+}
+
+.projects-mobile-card .project-card-body {
+  padding: 22px 22px 24px;
+}
+
+.projects-mobile-card .project-card-title {
+  font-size: 24px;
+}
+
+.projects-mobile-card .project-card-desc {
+  font-size: 14.5px;
+  line-height: 1.6;
+}
+
+@media (max-width: 600px) {
+  .projects-mobile-wrapper {
+    padding: 84px 5% 90px;
+  }
+
+  .projects-mobile-card .project-card-media {
+    height: 190px;
+  }
+}
