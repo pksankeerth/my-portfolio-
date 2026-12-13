@@ -111,9 +111,9 @@
 .uiverse-pill-btn .uiverse-pill-inner span {
   position: relative;
   z-index: 4;
-  font-family: "Inter", sans-serif;
-  letter-spacing: -0.05em;
-  font-weight: 500;
+  font-family: "Space Grotesk", sans-serif;
+  letter-spacing: -0.02em;
+  font-weight: 700;
   color: #ffffff;
   background-image: linear-gradient(
     180deg,
